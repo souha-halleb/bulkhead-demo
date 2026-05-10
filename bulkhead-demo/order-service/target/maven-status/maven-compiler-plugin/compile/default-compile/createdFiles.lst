@@ -1,0 +1,4 @@
+com\demo\order\config\AppConfig.class
+com\demo\order\service\InventoryClient.class
+com\demo\order\controller\OrderController.class
+com\demo\order\OrderServiceApplication.class

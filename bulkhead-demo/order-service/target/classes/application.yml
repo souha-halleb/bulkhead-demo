@@ -1,0 +1,43 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: order-service
+
+# ============================================================
+#  Configuration Resilience4j Bulkhead
+# ============================================================
+resilience4j:
+
+  # --- Semaphore Bulkhead ---
+  # Limite le nombre d'appels CONCURRENTS (appels simultanés)
+  bulkhead:
+    instances:
+      inventoryBulkhead:
+        max-concurrent-calls: 3        # max 3 appels en parallèle
+        max-wait-duration: 500ms       # attente max avant rejet
+
+  # --- ThreadPool Bulkhead ---
+  # Isole les appels dans un pool de threads dédié
+  thread-pool-bulkhead:
+    instances:
+      inventoryThreadPool:
+        max-thread-pool-size: 3        # max 3 threads
+        core-thread-pool-size: 2       # threads toujours actifs
+        queue-capacity: 2              # file d'attente max
+        keep-alive-duration: 20ms
+
+# Exposer les endpoints actuator pour voir les métriques
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,bulkheads,metrics
+  health:
+    bulkheads:
+      enabled: true
+
+inventory:
+  service:
+    url: http://localhost:8081
